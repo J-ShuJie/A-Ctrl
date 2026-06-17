@@ -1,0 +1,399 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://actrl.local/schemas/ui-pack.schema.json",
+  "title": "ACtrl UI Pack",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "type", "id"],
+  "properties": {
+    "schemaVersion": {
+      "type": "integer",
+      "enum": [1, 2]
+    },
+    "type": {
+      "const": "actrl-ui-pack"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9.-]*$",
+      "maxLength": 80
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "author": {
+      "type": "string"
+    },
+    "preview": {
+      "type": "string",
+      "pattern": "^[^:]*\\.(png|jpg|jpeg|webp)$"
+    },
+    "minAppVersion": {
+      "type": "string"
+    },
+    "defaultPresetId": {
+      "type": "string"
+    },
+    "compatibility": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "appearanceSpec": {
+          "type": "string"
+        }
+      }
+    },
+    "preset": {
+      "type": "string",
+      "enum": ["default", "legacyWarm", "hardYellow"]
+    },
+    "appearance": {
+      "$ref": "#/$defs/appearance"
+    },
+    "tokens": {
+      "$ref": "#/$defs/appearance"
+    },
+    "colors": {
+      "$ref": "#/$defs/colors"
+    },
+    "fonts": {
+      "$ref": "#/$defs/fonts"
+    },
+    "typography": {
+      "$ref": "#/$defs/fonts"
+    },
+    "spacing": {
+      "$ref": "#/$defs/spacing"
+    },
+    "radii": {
+      "$ref": "#/$defs/radii"
+    },
+    "radius": {
+      "$ref": "#/$defs/radii"
+    },
+    "borders": {
+      "$ref": "#/$defs/borders"
+    },
+    "border": {
+      "$ref": "#/$defs/borders"
+    },
+    "shadows": {
+      "$ref": "#/$defs/shadows"
+    },
+    "shadow": {
+      "$ref": "#/$defs/shadows"
+    },
+    "patterns": {
+      "$ref": "#/$defs/patterns"
+    },
+    "surfaces": {
+      "$ref": "#/$defs/styleSlots"
+    },
+    "components": {
+      "$ref": "#/$defs/componentSlots"
+    },
+    "states": {
+      "$ref": "#/$defs/styleSlots"
+    },
+    "motion": {
+      "$ref": "#/$defs/motion"
+    },
+    "density": {
+      "$ref": "#/$defs/density"
+    },
+    "presets": {
+      "oneOf": [
+        {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/preset"
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "defaultPresetId": {
+              "type": "string"
+            },
+            "presets": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/preset"
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "$defs": {
+    "color": {
+      "type": "string",
+      "pattern": "^(#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})|rgb\\(\\s*(?:\\d{1,3}\\s*,\\s*){2}\\d{1,3}\\s*\\)|rgba\\(\\s*(?:\\d{1,3}\\s*,\\s*){3}(?:0|1|0?\\.\\d+)\\s*\\)|hsl\\(\\s*\\d{1,3}(?:deg)?\\s*,\\s*\\d{1,3}%\\s*,\\s*\\d{1,3}%\\s*\\)|hsla\\(\\s*\\d{1,3}(?:deg)?\\s*,\\s*\\d{1,3}%\\s*,\\s*\\d{1,3}%\\s*,\\s*(?:0|1|0?\\.\\d+)\\s*\\))$"
+    },
+    "colorRef": {
+      "type": "string",
+      "pattern": "^(#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})|rgba?\\(|hsla?\\(|[a-z][a-zA-Z0-9]*)"
+    },
+    "colors": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "background": { "$ref": "#/$defs/color" },
+        "canvas": { "$ref": "#/$defs/color" },
+        "surface": { "$ref": "#/$defs/color" },
+        "surfaceMuted": { "$ref": "#/$defs/color" },
+        "surfaceRaised": { "$ref": "#/$defs/color" },
+        "surfaceInverse": { "$ref": "#/$defs/color" },
+        "text": { "$ref": "#/$defs/color" },
+        "textMuted": { "$ref": "#/$defs/color" },
+        "textSubtle": { "$ref": "#/$defs/color" },
+        "textInverse": { "$ref": "#/$defs/color" },
+        "border": { "$ref": "#/$defs/color" },
+        "borderStrong": { "$ref": "#/$defs/color" },
+        "accent": { "$ref": "#/$defs/color" },
+        "accentSoft": { "$ref": "#/$defs/color" },
+        "accentText": { "$ref": "#/$defs/color" },
+        "entityAuto": { "$ref": "#/$defs/color" },
+        "selected": { "$ref": "#/$defs/color" },
+        "danger": { "$ref": "#/$defs/color" },
+        "dangerSoft": { "$ref": "#/$defs/color" },
+        "warning": { "$ref": "#/$defs/color" },
+        "warningSoft": { "$ref": "#/$defs/color" },
+        "success": { "$ref": "#/$defs/color" },
+        "successSoft": { "$ref": "#/$defs/color" },
+        "info": { "$ref": "#/$defs/color" },
+        "infoSoft": { "$ref": "#/$defs/color" },
+        "shadow": { "$ref": "#/$defs/color" },
+        "overlay": { "$ref": "#/$defs/color" }
+      }
+    },
+    "fonts": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "body": { "enum": ["system", "serif", "mono", "rounded"] },
+        "mono": { "enum": ["system", "serif", "mono", "rounded"] },
+        "display": { "enum": ["system", "serif", "mono", "rounded"] },
+        "size": { "enum": ["sm", "md", "lg"] },
+        "scale": { "type": "number", "minimum": 0.75, "maximum": 1.5 }
+      }
+    },
+    "spacing": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "scale": { "enum": ["compact", "default", "comfortable"] },
+        "controlHeight": { "enum": ["sm", "md", "lg"] },
+        "pagePadding": { "enum": ["sm", "md", "lg"] },
+        "sectionGap": { "enum": ["compact", "default", "comfortable"] },
+        "itemGap": { "enum": ["compact", "default", "comfortable"] }
+      }
+    },
+    "radii": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "surface": { "$ref": "#/$defs/radiusToken" },
+        "control": { "$ref": "#/$defs/radiusToken" },
+        "pill": { "$ref": "#/$defs/radiusToken" },
+        "card": { "$ref": "#/$defs/radiusToken" },
+        "modal": { "$ref": "#/$defs/radiusToken" }
+      }
+    },
+    "radiusToken": {
+      "enum": ["none", "xs", "sm", "md", "lg", "xl", "xxl", "panel", "pill", "full"]
+    },
+    "borders": {
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "#/$defs/borderValue"
+      }
+    },
+    "borderValue": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "width": { "type": "number", "minimum": 0, "maximum": 8 },
+        "style": { "enum": ["solid", "dashed", "dotted"] },
+        "color": { "type": "string" }
+      }
+    },
+    "shadows": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "array",
+        "items": { "$ref": "#/$defs/shadowLayer" }
+      }
+    },
+    "shadowLayer": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["x", "y", "blur", "spread", "color"],
+      "properties": {
+        "inset": { "type": "boolean" },
+        "x": { "type": "number", "minimum": -64, "maximum": 64 },
+        "y": { "type": "number", "minimum": -64, "maximum": 64 },
+        "blur": { "type": "number", "minimum": 0, "maximum": 120 },
+        "spread": { "type": "number", "minimum": -32, "maximum": 32 },
+        "color": { "$ref": "#/$defs/color" }
+      }
+    },
+    "patterns": {
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "#/$defs/pattern"
+      }
+    },
+    "pattern": {
+      "type": "object",
+      "required": ["kind"],
+      "properties": {
+        "kind": {
+          "enum": ["solid", "layeredGradient", "repeatingLines", "dotNoise", "glass", "clip", "stripes", "ticks", "image"]
+        },
+        "base": { "type": "string" },
+        "tint": { "type": "string" },
+        "opacity": { "type": "number", "minimum": 0, "maximum": 1 },
+        "blur": { "enum": ["none", "sm", "md", "lg"] },
+        "saturation": { "type": "number", "minimum": 0, "maximum": 3 },
+        "layers": { "type": "array", "items": { "type": "object" } },
+        "lineColor": { "type": "string" },
+        "dotColor": { "type": "string" },
+        "gap": { "type": "number", "minimum": 1, "maximum": 64 },
+        "cellSize": { "type": "number", "minimum": 1, "maximum": 96 },
+        "dotSize": { "type": "number", "minimum": 1, "maximum": 16 },
+        "amount": { "type": "number", "minimum": 0, "maximum": 64 },
+        "shape": { "enum": ["none", "slant", "slab", "ticket"] },
+        "asset": { "type": "string" }
+      },
+      "additionalProperties": false
+    },
+    "styleSlots": {
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "#/$defs/styleSlot"
+      }
+    },
+    "componentSlots": {
+      "type": "object",
+      "additionalProperties": {
+        "oneOf": [
+          { "$ref": "#/$defs/styleSlot" },
+          { "type": "string" }
+        ]
+      }
+    },
+    "styleSlot": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "variant": {
+          "enum": ["plain", "soft", "outlined", "filled", "elevated", "hardBorder", "retroHard", "paper", "glass", "darkGlass", "clay", "pressed", "slant", "sectioned", "compact", "dense", "mediaDark", "striped", "tick"]
+        },
+        "fill": { "type": "string" },
+        "text": { "type": "string" },
+        "mutedText": { "type": "string" },
+        "border": { "type": "string" },
+        "borderTop": { "type": "string" },
+        "borderRight": { "type": "string" },
+        "borderBottom": { "type": "string" },
+        "borderLeft": { "type": "string" },
+        "radius": { "$ref": "#/$defs/radiusToken" },
+        "shadow": { "type": "string" },
+        "outline": { "type": "string" },
+        "ring": { "type": "string" },
+        "pattern": { "type": "string" },
+        "shape": { "type": "string" },
+        "overlay": { "type": "string" },
+        "arrow": { "enum": ["none", "plain", "bordered"] },
+        "opacity": { "type": "number", "minimum": 0, "maximum": 1 },
+        "height": { "enum": ["sm", "md", "lg", "xl"] },
+        "width": { "type": "string" },
+        "minWidth": { "type": "string" },
+        "maxWidth": { "type": "string" },
+        "padding": { "enum": ["compact", "default", "comfortable"] },
+        "gap": { "enum": ["compact", "default", "comfortable"] },
+        "iconBox": { "enum": ["none", "soft", "outlined", "filled", "hardBorder"] },
+        "divider": { "type": "string" },
+        "transform": { "enum": ["none", "liftSm", "liftMd", "xSm", "press"] },
+        "transition": { "enum": ["none", "fast", "normal", "slow"] },
+        "animation": { "enum": ["none", "stripeMove", "shimmer", "scan", "pulseFront"] },
+        "valuePlacement": { "enum": ["none", "insideStart", "insideEnd", "outsideEnd"] },
+        "states": {
+          "$ref": "#/$defs/styleSlots"
+        }
+      }
+    },
+    "motion": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "duration": { "enum": ["none", "fast", "normal", "slow"] },
+        "easing": { "enum": ["linear", "standard", "emphasized"] },
+        "hoverLift": { "enum": ["none", "liftSm", "liftMd", "xSm", "press"] },
+        "itemHoverShift": { "enum": ["none", "liftSm", "liftMd", "xSm", "press"] },
+        "collapse": { "enum": ["none", "widthFade"] },
+        "progressAnimation": { "enum": ["none", "stripeMove", "shimmer", "scan", "pulseFront"] },
+        "reduceMotionFallback": { "enum": ["static", "minimal"] }
+      }
+    },
+    "density": {
+      "enum": ["compact", "default", "comfortable"]
+    },
+    "appearance": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "colors": { "$ref": "#/$defs/colors" },
+        "fonts": { "$ref": "#/$defs/fonts" },
+        "typography": { "$ref": "#/$defs/fonts" },
+        "spacing": { "$ref": "#/$defs/spacing" },
+        "radii": { "$ref": "#/$defs/radii" },
+        "radius": { "$ref": "#/$defs/radii" },
+        "borders": { "$ref": "#/$defs/borders" },
+        "border": { "$ref": "#/$defs/borders" },
+        "shadows": { "$ref": "#/$defs/shadows" },
+        "shadow": { "$ref": "#/$defs/shadows" },
+        "patterns": { "$ref": "#/$defs/patterns" },
+        "surfaces": { "$ref": "#/$defs/styleSlots" },
+        "components": { "$ref": "#/$defs/componentSlots" },
+        "states": { "$ref": "#/$defs/styleSlots" },
+        "motion": { "$ref": "#/$defs/motion" },
+        "density": { "$ref": "#/$defs/density" }
+      }
+    },
+    "preset": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "name": { "type": "string" },
+        "appearance": { "$ref": "#/$defs/appearance" },
+        "colors": { "$ref": "#/$defs/colors" },
+        "fonts": { "$ref": "#/$defs/fonts" },
+        "typography": { "$ref": "#/$defs/fonts" },
+        "spacing": { "$ref": "#/$defs/spacing" },
+        "radii": { "$ref": "#/$defs/radii" },
+        "radius": { "$ref": "#/$defs/radii" },
+        "borders": { "$ref": "#/$defs/borders" },
+        "border": { "$ref": "#/$defs/borders" },
+        "shadows": { "$ref": "#/$defs/shadows" },
+        "shadow": { "$ref": "#/$defs/shadows" },
+        "patterns": { "$ref": "#/$defs/patterns" },
+        "surfaces": { "$ref": "#/$defs/styleSlots" },
+        "components": { "$ref": "#/$defs/componentSlots" },
+        "states": { "$ref": "#/$defs/styleSlots" },
+        "motion": { "$ref": "#/$defs/motion" },
+        "density": { "$ref": "#/$defs/density" }
+      }
+    }
+  }
+}

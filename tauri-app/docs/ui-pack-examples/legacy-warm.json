@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 2,
+  "type": "actrl-ui-pack",
+  "id": "legacy-warm",
+  "name": "Legacy Warm",
+  "version": "2.0.0",
+  "defaultPresetId": "classic",
+  "tokens": {
+    "colors": {
+      "background": "#f8f2ea",
+      "canvas": "#fff9f2",
+      "surface": "#fbf7f2",
+      "surfaceMuted": "#f7f3ee",
+      "surfaceRaised": "#fffaf5",
+      "surfaceInverse": "#2b2118",
+      "text": "#1d241f",
+      "textMuted": "#6d675d",
+      "textSubtle": "#8d8578",
+      "textInverse": "#ffffff",
+      "border": "rgba(122, 102, 77, 0.14)",
+      "borderStrong": "rgba(122, 102, 77, 0.3)",
+      "accent": "#d18a44",
+      "accentSoft": "rgba(209, 138, 68, 0.16)",
+      "accentText": "#ffffff",
+      "entityAuto": "#d18a44",
+      "selected": "rgba(209, 138, 68, 0.26)",
+      "danger": "#b84c3d",
+      "dangerSoft": "rgba(184, 76, 61, 0.12)",
+      "warning": "#9a6a18",
+      "warningSoft": "rgba(154, 106, 24, 0.14)",
+      "success": "#2f7b4f",
+      "successSoft": "rgba(47, 123, 79, 0.14)",
+      "info": "#346c8f",
+      "infoSoft": "rgba(52, 108, 143, 0.14)",
+      "shadow": "rgba(31, 24, 18, 0.18)",
+      "overlay": "rgba(18, 16, 13, 0.26)"
+    },
+    "radii": {
+      "surface": "none",
+      "control": "none",
+      "pill": "full",
+      "card": "none",
+      "modal": "none"
+    }
+  },
+  "presets": [
+    {
+      "id": "classic",
+      "name": "Classic",
+      "appearance": {}
+    }
+  ]
+}

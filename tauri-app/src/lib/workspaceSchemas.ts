@@ -1,0 +1,177 @@
+import { z } from "zod";
+
+const entityIconColorSchema = z.object({
+  mode: z.enum(["auto", "preset", "custom"]),
+  value: z.string().optional(),
+}).passthrough();
+
+export const assetAttachmentSchema = z.object({
+  id: z.string(),
+  name: z.string(),
+  kind: z.string(),
+  role: z.string(),
+  source: z.string(),
+  originalSource: z.string().optional(),
+  status: z.string(),
+  size: z.string().optional(),
+  duration: z.string().optional(),
+  resolution: z.string().optional(),
+  mimeType: z.string().optional(),
+  sizeBytes: z.number().finite().optional(),
+  origin: z.string().optional(),
+  storage: z.string().optional(),
+  relativePath: z.string().optional(),
+  originalFileName: z.string().optional(),
+  checksum: z.string().optional(),
+  embeddedText: z.string().optional(),
+  embeddedBase64: z.string().optional(),
+  embeddedDataBase64: z.string().optional(),
+}).passthrough();
+
+export const recordFieldSchema: z.ZodType<unknown> = z.lazy(() => z.object({
+  id: z.string().optional(),
+  key: z.string().optional(),
+  fieldType: z.string().optional(),
+  label: z.string(),
+  type: z.string().optional(),
+  value: z.string(),
+  originalValue: z.string().optional(),
+  order: z.number().finite().optional(),
+  assets: z.array(assetAttachmentSchema).optional(),
+  children: z.array(recordFieldSchema).optional(),
+}).passthrough());
+
+export const detailLayoutItemSchema = z.object({
+  id: z.string().optional(),
+  kind: z.string(),
+  targetId: z.string().optional(),
+  order: z.number().finite().optional(),
+}).passthrough();
+
+export const generationRecordSchema = z.object({
+  id: z.string(),
+  sessionId: z.string(),
+  title: z.string(),
+  icon: z.string().optional(),
+  iconColor: entityIconColorSchema.optional(),
+  createdAt: z.string(),
+  order: z.number().finite().optional(),
+  lastViewedAt: z.string(),
+  model: z.string(),
+  platform: z.string(),
+  requestId: z.string(),
+  prompt: z.string(),
+  seed: z.string(),
+  duration: z.string(),
+  generationElapsed: z.string().optional(),
+  costUsd: z.number().finite(),
+  costLabel: z.string(),
+  statusCode: z.string().optional(),
+  endpoint: z.string().optional(),
+  runnerId: z.string().optional(),
+  authMethod: z.string().optional(),
+  sourceAccount: z.string().optional(),
+  jsonPayload: z.string().optional(),
+  fieldLabels: z.record(z.string(), z.string()).optional(),
+  tags: z.array(z.string()),
+  status: z.string(),
+  previousStatus: z.string().optional(),
+  trashedAt: z.string().optional(),
+  starredAt: z.string().optional(),
+  poster: z.object({
+    background: z.string(),
+    glow: z.string(),
+    label: z.string(),
+  }).passthrough(),
+  inputs: z.array(assetAttachmentSchema),
+  outputs: z.array(assetAttachmentSchema),
+  detailLayout: z.array(detailLayoutItemSchema).optional(),
+  formFields: z.array(recordFieldSchema).optional(),
+  extraFields: z.array(recordFieldSchema),
+  notes: z.string(),
+}).passthrough();
+
+export const projectPresetCustomFieldSchema: z.ZodType<unknown> = z.lazy(() => z.object({
+  id: z.string(),
+  label: z.string(),
+  value: z.unknown().optional(),
+  children: z.array(projectPresetCustomFieldSchema).optional(),
+}).passthrough());
+
+export const projectPresetSchema = z.object({
+  id: z.string(),
+  name: z.string(),
+  builtin: z.boolean().optional(),
+  isDefault: z.boolean().optional(),
+  enabledFields: z.array(z.string()),
+  defaults: z.record(z.string(), z.unknown()),
+  customFields: z.array(projectPresetCustomFieldSchema),
+  itemLayout: z.array(z.object({
+    id: z.string().optional(),
+    kind: z.string(),
+    targetId: z.string().optional(),
+    order: z.number().finite().optional(),
+  }).passthrough()).optional(),
+  createdAt: z.string().optional(),
+  updatedAt: z.string().optional(),
+}).passthrough();
+
+export const workspaceSnapshotSchema = z.object({
+  generatedAt: z.string(),
+  folders: z.array(z.object({
+    id: z.string(),
+    name: z.string(),
+    icon: z.string().optional(),
+    iconColor: entityIconColorSchema.optional(),
+    parentId: z.string().nullable(),
+    order: z.number().finite().optional(),
+    linkedProjectIds: z.array(z.string()),
+    status: z.string().optional(),
+    trashedAt: z.string().optional(),
+  }).passthrough()),
+  projects: z.array(z.object({
+    id: z.string(),
+    name: z.string(),
+    description: z.string(),
+    accent: z.string(),
+  }).passthrough()),
+  sessions: z.array(z.object({
+    id: z.string(),
+    projectId: z.string(),
+    title: z.string(),
+    icon: z.string().optional(),
+    iconColor: entityIconColorSchema.optional(),
+    createdAt: z.string(),
+    order: z.number().finite().optional(),
+    model: z.string(),
+    platform: z.string(),
+    note: z.string(),
+    status: z.string(),
+    previousStatus: z.string().optional(),
+    trashedAt: z.string().optional(),
+  }).passthrough()),
+  records: z.array(generationRecordSchema),
+  stats: z.object({
+    localStorageLabel: z.string(),
+    expiringSoon: z.number().finite(),
+    unsyncedCount: z.number().finite(),
+    pendingMetadata: z.number().finite(),
+  }).passthrough(),
+  presets: z.array(projectPresetSchema).optional(),
+}).passthrough();
+
+export const workspaceViewSettingsSchema = z.object({
+  folderSortMode: z.string(),
+  itemSortMode: z.string(),
+  language: z.unknown().optional(),
+  trashAutoDeleteDays: z.unknown().optional(),
+  customExportDirectory: z.unknown().optional(),
+  dialogQuickCloseEnabled: z.unknown().optional(),
+  dialogQuickClosePrompted: z.unknown().optional(),
+  detailOutlineDefaultOpen: z.unknown().optional(),
+  deleteConfirmEnabled: z.unknown().optional(),
+  duplicateDetectionDeleteConfirmEnabled: z.unknown().optional(),
+  appearance: z.unknown().optional(),
+  favoriteIcons: z.unknown().optional(),
+  favoriteColors: z.unknown().optional(),
+}).passthrough();

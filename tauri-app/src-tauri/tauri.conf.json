@@ -1,0 +1,51 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "A-Ctrl",
+  "version": "0.1.0",
+  "identifier": "io.github.jshujie.a-ctrl",
+  "build": {
+    "beforeDevCommand": "npm run dev",
+    "devUrl": "http://localhost:1420",
+    "beforeBuildCommand": "npm run build",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "title": "A-Ctrl",
+        "create": false,
+        "width": 1580,
+        "height": 980,
+        "minWidth": 480,
+        "minHeight": 320,
+        "decorations": false,
+        "dragDropEnabled": true
+      }
+    ],
+    "security": {
+      "assetProtocol": {
+        "enable": true,
+        "scope": {
+          "allow": []
+        }
+      },
+      "csp": "default-src 'self' customprotocol: asset: http://asset.localhost https://asset.localhost data: blob: http: https:; img-src 'self' customprotocol: asset: http://asset.localhost https://asset.localhost data: blob: http: https:; media-src 'self' customprotocol: asset: http://asset.localhost https://asset.localhost data: blob: http: https:; connect-src 'self' ipc: http://ipc.localhost https://ipc.localhost http: https: ws: wss:; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self' data: asset: http://asset.localhost https://asset.localhost"
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": "all",
+    "windows": {
+      "nsis": {
+        "installerHooks": "nsis/installer-hooks.nsh"
+      }
+    },
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.icns",
+      "icons/icon.ico"
+    ]
+  }
+}

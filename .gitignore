@@ -1,0 +1,7 @@
+logs
+*.log
+.vite-dev.log
+distribution/
+public-release/
+__pycache__/
+*.py[cod]

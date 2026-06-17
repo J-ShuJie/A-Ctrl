@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 2,
+  "type": "actrl-ui-pack",
+  "id": "default-blue",
+  "name": "Default Blue",
+  "version": "2.0.0",
+  "defaultPresetId": "balanced",
+  "compatibility": {
+    "appearanceSpec": "2"
+  },
+  "tokens": {
+    "colors": {
+      "background": "#f6f8fb",
+      "canvas": "#eef2f7",
+      "surface": "#ffffff",
+      "surfaceMuted": "#f1f5f9",
+      "surfaceRaised": "#ffffff",
+      "surfaceInverse": "#0f172a",
+      "text": "#0f172a",
+      "textMuted": "#475569",
+      "textSubtle": "#94a3b8",
+      "textInverse": "#ffffff",
+      "border": "rgba(15, 23, 42, 0.12)",
+      "borderStrong": "rgba(15, 23, 42, 0.28)",
+      "accent": "#2563eb",
+      "accentSoft": "rgba(37, 99, 235, 0.12)",
+      "accentText": "#ffffff",
+      "entityAuto": "#2563eb",
+      "selected": "rgba(37, 99, 235, 0.22)",
+      "danger": "#dc2626",
+      "dangerSoft": "rgba(220, 38, 38, 0.12)",
+      "warning": "#b45309",
+      "warningSoft": "rgba(180, 83, 9, 0.14)",
+      "success": "#059669",
+      "successSoft": "rgba(5, 150, 105, 0.14)",
+      "info": "#0284c7",
+      "infoSoft": "rgba(2, 132, 199, 0.14)",
+      "shadow": "rgba(15, 23, 42, 0.16)",
+      "overlay": "rgba(15, 23, 42, 0.42)"
+    },
+    "fonts": {
+      "body": "system",
+      "mono": "mono",
+      "display": "system",
+      "size": "md",
+      "scale": 1
+    },
+    "spacing": {
+      "scale": "default",
+      "controlHeight": "md",
+      "pagePadding": "md",
+      "sectionGap": "default",
+      "itemGap": "default"
+    },
+    "radii": {
+      "surface": "md",
+      "control": "md",
+      "pill": "full",
+      "card": "lg",
+      "modal": "lg"
+    }
+  },
+  "surfaces": {
+    "app.frame": { "fill": "app", "text": "text" },
+    "workspace.pane": { "fill": "surfaceMuted", "text": "text", "border": "hairline" }
+  },
+  "components": {
+    "button.primary": { "fill": "accent", "text": "accentText", "border": "transparent" },
+    "button.secondary": { "fill": "surface", "text": "text", "border": "hairline" },
+    "input": { "fill": "surface", "text": "text", "border": "hairline" },
+    "progress": { "fill": "accent" }
+  },
+  "presets": [
+    {
+      "id": "balanced",
+      "name": "Balanced",
+      "appearance": {}
+    },
+    {
+      "id": "dense",
+      "name": "Dense",
+      "density": "compact",
+      "spacing": {
+        "scale": "compact",
+        "controlHeight": "sm"
+      }
+    }
+  ]
+}

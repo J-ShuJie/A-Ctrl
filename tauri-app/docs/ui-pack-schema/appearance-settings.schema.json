@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://actrl.local/schemas/appearance-settings.schema.json",
+  "title": "ACtrl Appearance Settings",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["builtinPresetId", "activePackId", "activePackPresetId", "userOverrides"],
+  "properties": {
+    "builtinPresetId": {
+      "type": "string",
+      "enum": ["default", "legacyWarm", "hardYellow"]
+    },
+    "activePackId": {
+      "type": "string"
+    },
+    "activePackPresetId": {
+      "type": "string"
+    },
+    "userOverrides": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "density": {
+          "type": "string",
+          "enum": ["", "compact", "default", "comfortable"]
+        },
+        "fontScale": {
+          "type": "number",
+          "minimum": 0.75,
+          "maximum": 1.5
+        },
+        "radiusScale": {
+          "type": "number",
+          "enum": [0, 4, 6, 12, 24]
+        }
+      }
+    }
+  }
+}

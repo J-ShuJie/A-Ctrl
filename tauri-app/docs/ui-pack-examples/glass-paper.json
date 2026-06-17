@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 2,
+  "type": "actrl-ui-pack",
+  "id": "glass-paper",
+  "name": "Glass Paper",
+  "version": "2.0.0",
+  "defaultPresetId": "mist",
+  "tokens": {
+    "colors": {
+      "background": "#edf5f7",
+      "canvas": "#dfeff3",
+      "surface": "rgba(255, 255, 255, 0.76)",
+      "surfaceMuted": "rgba(235, 244, 247, 0.82)",
+      "surfaceRaised": "rgba(255, 255, 255, 0.92)",
+      "surfaceInverse": "#203038",
+      "text": "#17252c",
+      "textMuted": "#52646c",
+      "textSubtle": "#7f949c",
+      "textInverse": "#ffffff",
+      "border": "rgba(57, 79, 91, 0.16)",
+      "borderStrong": "rgba(57, 79, 91, 0.28)",
+      "accent": "#4d7f99",
+      "accentSoft": "rgba(77, 127, 153, 0.16)",
+      "accentText": "#ffffff",
+      "entityAuto": "#4d7f99",
+      "selected": "rgba(77, 127, 153, 0.24)",
+      "danger": "#b24a43",
+      "dangerSoft": "rgba(178, 74, 67, 0.14)",
+      "warning": "#a06a22",
+      "warningSoft": "rgba(160, 106, 34, 0.14)",
+      "success": "#36775b",
+      "successSoft": "rgba(54, 119, 91, 0.14)",
+      "info": "#3b7896",
+      "infoSoft": "rgba(59, 120, 150, 0.14)",
+      "shadow": "rgba(25, 45, 54, 0.18)",
+      "overlay": "rgba(22, 34, 40, 0.28)"
+    },
+    "patterns": {
+      "app": { "kind": "layeredGradient", "base": "background" },
+      "glass": { "kind": "glass", "tint": "surface", "opacity": 0.72, "blur": "md", "saturation": 1.35 }
+    }
+  },
+  "surfaces": {
+    "dialog.surface": { "fill": "surfaceRaised", "border": "hairline", "shadow": "lg" },
+    "popover.surface": { "fill": "surface", "border": "hairline", "shadow": "md" }
+  },
+  "components": {
+    "button": { "variant": "glass", "fill": "surface", "text": "text", "border": "hairline", "shadow": "md" },
+    "dialog": { "variant": "paper", "fill": "surfaceRaised", "border": "hairline", "shadow": "lg" },
+    "contextMenu": { "variant": "glass", "fill": "surface", "border": "hairline", "shadow": "lg" }
+  },
+  "presets": [
+    {
+      "id": "mist",
+      "name": "Mist",
+      "appearance": {}
+    }
+  ]
+}

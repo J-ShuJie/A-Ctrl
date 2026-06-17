@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>A-Ctrl</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --app-bg:
+          radial-gradient(circle at top left, rgba(216, 189, 157, 0.45), transparent 24%),
+          radial-gradient(circle at top right, rgba(149, 176, 166, 0.2), transparent 26%),
+          linear-gradient(180deg, #f8f2ea 0%, #efe5d8 100%);
+      }
+
+      html,
+      body,
+      #app {
+        height: 100%;
+        overflow: hidden;
+      }
+
+      body {
+        margin: 0;
+        background: var(--app-bg);
+      }
+
+      .startup-mascot-screen {
+        position: fixed;
+        inset: 0;
+        z-index: 2147483647;
+        display: grid;
+        place-items: center;
+        background: var(--app-bg);
+        pointer-events: none;
+      }
+
+      .startup-mascot-content {
+        display: grid;
+        justify-items: center;
+        gap: 18px;
+        padding: 24px;
+      }
+
+      .startup-mascot {
+        position: relative;
+        width: min(42vw, 220px);
+        min-width: 132px;
+        aspect-ratio: 3 / 4;
+      }
+
+      .startup-tip {
+        max-width: min(520px, calc(100vw - 48px));
+        color: #6d675d;
+        font:
+          14px/1.7 "Segoe UI Variable Text",
+          "SF Pro Display",
+          "PingFang SC",
+          "Hiragino Sans GB",
+          "Microsoft YaHei UI",
+          sans-serif;
+        text-align: center;
+      }
+
+      .startup-mascot-frame {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+      }
+
+      .startup-mascot-frame-one {
+        animation: startup-mascot-frame-one 0.72s steps(1, end) infinite;
+      }
+
+      .startup-mascot-frame-two {
+        animation: startup-mascot-frame-two 0.72s steps(1, end) infinite;
+      }
+
+      @keyframes startup-mascot-frame-one {
+        0%,
+        49.99% {
+          opacity: 1;
+        }
+
+        50%,
+        100% {
+          opacity: 0;
+        }
+      }
+
+      @keyframes startup-mascot-frame-two {
+        0%,
+        49.99% {
+          opacity: 0;
+        }
+
+        50%,
+        100% {
+          opacity: 1;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <div id="app">
+      <div class="startup-mascot-screen" aria-hidden="true">
+        <div class="startup-mascot-content">
+          <div class="startup-mascot">
+            <img class="startup-mascot-frame startup-mascot-frame-one" src="/startup-mascot-wave-1.png" alt="" />
+            <img class="startup-mascot-frame startup-mascot-frame-two" src="/startup-mascot-wave-2.png" alt="" />
+          </div>
+          <div id="startup-tip" class="startup-tip">小提示：使用手册在 设置 &gt; 使用手册。</div>
+        </div>
+      </div>
+    </div>
+    <script>
+      (() => {
+        const manualTips = [
+          "小提示：使用手册在 设置 > 使用手册。",
+          "小提示：不知道下一步怎么做时，可以去 设置 > 使用手册。",
+          "小提示：设置里的 使用手册 会集中放操作说明。",
+        ];
+        const generalTips = [
+          "小提示：可以在设置里调整默认导出位置。",
+          "小提示：导出完成后可以直接打开导出位置。",
+          "小提示：回收站内容可以在设置里统一管理。",
+        ];
+        const tips = Math.random() < 0.6 ? manualTips : generalTips;
+        const tip = tips[Math.floor(Math.random() * tips.length)] || manualTips[0];
+        window.__ACTRL_STARTUP_TIP__ = tip;
+        const tipElement = document.getElementById("startup-tip");
+        if (tipElement) {
+          tipElement.textContent = tip;
+        }
+      })();
+    </script>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

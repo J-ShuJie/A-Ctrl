@@ -1,0 +1,49 @@
+{
+  "name": "a-ctrl",
+  "private": true,
+  "version": "0.1.0",
+  "description": "A local desktop archive for creative projects and generated assets.",
+  "author": "J-ShuJie",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "start": "tauri dev",
+    "dev": "vite",
+    "check:encoding": "node scripts/check-mojibake.mjs",
+    "check:ui": "node scripts/check-ui-consistency.mjs",
+    "test": "vitest run --passWithNoTests",
+    "build": "npm run check:encoding && vue-tsc --noEmit && vite build",
+    "build:distribution": "node scripts/build-nsis-distribution.mjs",
+    "preview": "vite preview",
+    "tauri": "tauri"
+  },
+  "dependencies": {
+    "@codemirror/state": "^6.6.0",
+    "@codemirror/view": "^6.41.1",
+    "@floating-ui/vue": "^1.1.11",
+    "@rive-app/canvas": "^2.37.7",
+    "@tauri-apps/api": "^2",
+    "@tauri-apps/plugin-dialog": "^2.7.0",
+    "@tauri-apps/plugin-opener": "^2",
+    "@vueuse/core": "^14.3.0",
+    "ajv": "^8.20.0",
+    "ajv-formats": "^3.0.1",
+    "codemirror": "^6.0.2",
+    "lucide-vue-next": "^1.0.0",
+    "pinia": "^3.0.4",
+    "vue": "^3.5.13",
+    "zod": "^4.4.2"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.2.2",
+    "@tauri-apps/cli": "^2",
+    "@vitejs/plugin-vue": "^5.2.1",
+    "autoprefixer": "^10.4.27",
+    "postcss": "^8.5.9",
+    "tailwindcss": "^4.2.2",
+    "typescript": "~5.6.2",
+    "vite": "^6.0.3",
+    "vitest": "^4.1.5",
+    "vue-tsc": "^2.1.10"
+  }
+}
