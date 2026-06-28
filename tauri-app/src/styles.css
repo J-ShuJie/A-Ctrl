@@ -165,7 +165,7 @@ body {
   background: var(--app-bg);
 }
 
-.startup-mascot-screen {
+.startup-screen {
   position: fixed;
   inset: 0;
   z-index: 2147483647;
@@ -175,18 +175,11 @@ body {
   pointer-events: none;
 }
 
-.startup-mascot-content {
+.startup-content {
   display: grid;
   justify-items: center;
   gap: 18px;
   padding: 24px;
-}
-
-.startup-mascot {
-  position: relative;
-  width: min(42vw, 220px);
-  min-width: 132px;
-  aspect-ratio: 3 / 4;
 }
 
 .startup-tip {
@@ -195,46 +188,6 @@ body {
   font-size: 14px;
   line-height: 1.7;
   text-align: center;
-}
-
-.startup-mascot-frame {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-}
-
-.startup-mascot-frame-one {
-  animation: startup-mascot-frame-one 0.72s steps(1, end) infinite;
-}
-
-.startup-mascot-frame-two {
-  animation: startup-mascot-frame-two 0.72s steps(1, end) infinite;
-}
-
-@keyframes startup-mascot-frame-one {
-  0%,
-  49.99% {
-    opacity: 1;
-  }
-
-  50%,
-  100% {
-    opacity: 0;
-  }
-}
-
-@keyframes startup-mascot-frame-two {
-  0%,
-  49.99% {
-    opacity: 0;
-  }
-
-  50%,
-  100% {
-    opacity: 1;
-  }
 }
 
 button,

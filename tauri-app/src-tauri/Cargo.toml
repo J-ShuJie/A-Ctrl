@@ -1,6 +1,6 @@
 [package]
 name = "a-ctrl"
-version = "0.1.0"
+version = "0.1.1"
 description = "A local desktop archive for creative projects and generated assets."
 authors = ["J-ShuJie"]
 license = "MIT"

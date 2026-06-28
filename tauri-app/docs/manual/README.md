@@ -14,7 +14,6 @@
 - [界面与设置](appearance-settings.md)
 - [高级功能](advanced-tools.md)
 - [导出与备份](export-backup.md)
-- [桌宠语言预留](desktop-pet-language.md)
 
 ## 维护规则
 

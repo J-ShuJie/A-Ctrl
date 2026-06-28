@@ -87,7 +87,6 @@ const props = defineProps<{
   hasTrashItems: boolean;
   presets: ProjectPreset[];
   initialSection?: SettingsSection;
-  initialManualSectionId?: string;
   dialogQuickCloseEnabled: boolean;
   detailOutlineDefaultOpen: boolean;
   deleteConfirmEnabled: boolean;
@@ -612,6 +611,8 @@ const openSourceAcknowledgements: OpenSourceAcknowledgement[] = [
   { name: "@tauri-apps/cli", license: "Apache-2.0 OR MIT" },
   { name: "@tauri-apps/plugin-dialog", license: "MIT OR Apache-2.0" },
   { name: "@tauri-apps/plugin-opener", license: "MIT OR Apache-2.0" },
+  { name: "tauri-plugin-dialog", license: "MIT OR Apache-2.0" },
+  { name: "tauri-plugin-opener", license: "MIT OR Apache-2.0" },
   { name: "Vue", license: "MIT" },
   { name: "Pinia", license: "MIT" },
   { name: "Vite", license: "MIT" },
@@ -630,8 +631,11 @@ const openSourceAcknowledgements: OpenSourceAcknowledgement[] = [
   { name: "@vueuse/core", license: "MIT" },
   { name: "lucide-vue-next", license: "ISC" },
   { name: "Zod", license: "MIT" },
+  { name: "Ajv", license: "MIT" },
+  { name: "ajv-formats", license: "MIT" },
   { name: "serde", license: "MIT OR Apache-2.0" },
   { name: "serde_json", license: "MIT OR Apache-2.0" },
+  { name: "sha2", license: "MIT OR Apache-2.0" },
   { name: "toml", license: "MIT OR Apache-2.0" },
   { name: "base64", license: "MIT OR Apache-2.0" },
   { name: "time", license: "MIT OR Apache-2.0" },
@@ -649,9 +653,6 @@ watch(
   (open) => {
     if (open) {
       activeSection.value = props.initialSection ?? "general";
-      if (props.initialManualSectionId && MANUAL_SECTIONS.some((section) => section.id === props.initialManualSectionId)) {
-        activeManualSectionId.value = props.initialManualSectionId;
-      }
     } else {
       closeLanguagePicker();
     }
@@ -666,20 +667,6 @@ watch(
       activeSection.value = section;
     }
   },
-);
-
-watch(
-  () => props.initialManualSectionId,
-  (sectionId) => {
-    if (!props.open || !sectionId) {
-      return;
-    }
-
-    if (MANUAL_SECTIONS.some((section) => section.id === sectionId)) {
-      activeManualSectionId.value = sectionId;
-    }
-  },
-  { immediate: true },
 );
 
 </script>

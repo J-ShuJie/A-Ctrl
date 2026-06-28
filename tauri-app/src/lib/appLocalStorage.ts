@@ -6,7 +6,6 @@ const RECENT_PROJECT_TARGETS_STORAGE_KEY = "actrl:recent-project-folder-ids";
 const FOLDER_COLLAPSE_STORAGE_KEY = "actrl:collapsed-folder-ids";
 const COLLECTION_EXPANSION_STORAGE_KEY = "actrl:expanded-collection-ids";
 const FILTER_HIDDEN_FIELD_KEYS_STORAGE_KEY = "actrl:hidden-filter-field-keys";
-const ASSISTANT_PET_STATE_STORAGE_KEY = "actrl:assistant-pet-state";
 
 export const SEARCH_HISTORY_LIMIT = 5;
 export const RECENT_PROJECT_TARGET_LIMIT = 5;
@@ -14,11 +13,6 @@ export const RECENT_PROJECT_TARGET_LIMIT = 5;
 export type StoredPaneWidths = {
   navPaneWidth?: number;
   secondPaneWidth?: number;
-};
-
-export type StoredAssistantPetState = {
-  x?: number;
-  y?: number;
 };
 
 function browserLocalStorage() {
@@ -204,29 +198,5 @@ export function savePaneWidthsToStorage(widths: Required<StoredPaneWidths>) {
       secondPaneWidth: Math.round(widths.secondPaneWidth),
     },
     "[paneWidths]",
-  );
-}
-
-export function loadAssistantPetStateFromStorage() {
-  const parsed = readJsonStorage(ASSISTANT_PET_STATE_STORAGE_KEY, "[assistantPet]");
-  if (!parsed || typeof parsed !== "object") {
-    return null;
-  }
-
-  const state = parsed as StoredAssistantPetState;
-  return {
-    x: typeof state.x === "number" && Number.isFinite(state.x) ? state.x : undefined,
-    y: typeof state.y === "number" && Number.isFinite(state.y) ? state.y : undefined,
-  };
-}
-
-export function saveAssistantPetStateToStorage(state: Required<StoredAssistantPetState>) {
-  writeJsonStorage(
-    ASSISTANT_PET_STATE_STORAGE_KEY,
-    {
-      x: Math.round(state.x),
-      y: Math.round(state.y),
-    },
-    "[assistantPet]",
   );
 }

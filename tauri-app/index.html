@@ -26,7 +26,7 @@
         background: var(--app-bg);
       }
 
-      .startup-mascot-screen {
+      .startup-screen {
         position: fixed;
         inset: 0;
         z-index: 2147483647;
@@ -36,18 +36,11 @@
         pointer-events: none;
       }
 
-      .startup-mascot-content {
+      .startup-content {
         display: grid;
         justify-items: center;
         gap: 18px;
         padding: 24px;
-      }
-
-      .startup-mascot {
-        position: relative;
-        width: min(42vw, 220px);
-        min-width: 132px;
-        aspect-ratio: 3 / 4;
       }
 
       .startup-tip {
@@ -62,57 +55,13 @@
           sans-serif;
         text-align: center;
       }
-
-      .startup-mascot-frame {
-        position: absolute;
-        inset: 0;
-        width: 100%;
-        height: 100%;
-        object-fit: contain;
-      }
-
-      .startup-mascot-frame-one {
-        animation: startup-mascot-frame-one 0.72s steps(1, end) infinite;
-      }
-
-      .startup-mascot-frame-two {
-        animation: startup-mascot-frame-two 0.72s steps(1, end) infinite;
-      }
-
-      @keyframes startup-mascot-frame-one {
-        0%,
-        49.99% {
-          opacity: 1;
-        }
-
-        50%,
-        100% {
-          opacity: 0;
-        }
-      }
-
-      @keyframes startup-mascot-frame-two {
-        0%,
-        49.99% {
-          opacity: 0;
-        }
-
-        50%,
-        100% {
-          opacity: 1;
-        }
-      }
     </style>
   </head>
 
   <body>
     <div id="app">
-      <div class="startup-mascot-screen" aria-hidden="true">
-        <div class="startup-mascot-content">
-          <div class="startup-mascot">
-            <img class="startup-mascot-frame startup-mascot-frame-one" src="/startup-mascot-wave-1.png" alt="" />
-            <img class="startup-mascot-frame startup-mascot-frame-two" src="/startup-mascot-wave-2.png" alt="" />
-          </div>
+      <div class="startup-screen" aria-hidden="true">
+        <div class="startup-content">
           <div id="startup-tip" class="startup-tip">小提示：使用手册在 设置 &gt; 使用手册。</div>
         </div>
       </div>

@@ -147,7 +147,6 @@ import {
   type DialogQuickCloseAction,
 } from "./lib/dialogQuickClose";
 import { markStartup, measureStartup, reportStartupTimings } from "./lib/startupTiming";
-import type { AssistantContextKind } from "./lib/assistantManual";
 import type { FilterFieldOption, FilterValueOption, RecordFilters } from "./types/filtering";
 import type {
   AppLanguage,
@@ -223,7 +222,6 @@ const SettingsDialog = defineAsyncComponent(() => import("./components/SettingsD
 const ProjectPresetDialog = defineAsyncComponent(() => import("./components/ProjectPresetDialog.vue"));
 const ExportDialog = defineAsyncComponent(() => import("./components/ExportDialog.vue"));
 const EntityNameIconDialog = defineAsyncComponent(() => import("./components/EntityNameIconDialog.vue"));
-const AssistantPet = defineAsyncComponent(() => import("./components/AssistantPet.vue"));
 
 type AddProjectDialogExpose = {
   captureDraft?: () => AddProjectSubmitPayload;
@@ -483,7 +481,6 @@ const isAddProjectDialogOpen = ref(false);
 const isEditProjectDialogOpen = ref(false);
 const isSettingsDialogOpen = ref(false);
 const settingsInitialSection = ref<SettingsSection>("general");
-const settingsInitialManualSectionId = ref("");
 const isProjectPresetDialogOpen = ref(false);
 const projectPresetDialogValue = ref<ProjectPreset | null>(null);
 const isExportDialogOpen = ref(false);
@@ -1442,80 +1439,6 @@ const selectedRecord = computed(() => {
   return selectedRecordId.value ? recordMap.value.get(selectedRecordId.value) ?? null : null;
 });
 const selectedRecordAssetImportStates = computed(() => assetImportStatesByAssetId(selectedRecord.value));
-const assistantContextKind = computed<AssistantContextKind>(() => {
-  if (isImportCodeDialogOpen.value) {
-    return "import";
-  }
-
-  if (isAddProjectDialogOpen.value) {
-    return "create";
-  }
-
-  if (isEditProjectDialogOpen.value) {
-    return "edit";
-  }
-
-  if (isSettingsDialogOpen.value) {
-    return "settings";
-  }
-
-  if (isFilterDialogOpen.value) {
-    return "filter";
-  }
-
-  if (isExportDialogOpen.value) {
-    return "export";
-  }
-
-  if (isDuplicateDetectionDialogOpen.value) {
-    return "duplicate";
-  }
-
-  if (isAssetReuseViewOpen.value) {
-    return "assetReuse";
-  }
-
-  if (isSearchDrawerOpen.value) {
-    return "search";
-  }
-
-  if (isCompareViewOpen.value) {
-    return "compare";
-  }
-
-  return selectedRecord.value ? "detail" : "browse";
-});
-const assistantContextLabel = computed(() => {
-  const labels: Record<AssistantContextKind, string> = {
-    browse: t("全部项目"),
-    detail: t("项目详情"),
-    search: t("搜索"),
-    compare: t("对比视图"),
-    assetReuse: t("素材复用"),
-    duplicate: t("重复检测"),
-    import: t("导入"),
-    create: t("新建项目"),
-    edit: t("编辑"),
-    settings: t("设置"),
-    filter: t("筛选设置"),
-    export: t("导出"),
-  };
-
-  return labels[assistantContextKind.value];
-});
-const assistantSelectedRecordTitle = computed(() => selectedRecord.value?.title ?? "");
-const isAssistantQuiet = computed(() =>
-  isAddProjectDialogOpen.value ||
-  isEditProjectDialogOpen.value ||
-  isImportCodeDialogOpen.value ||
-  isSettingsDialogOpen.value ||
-  isFilterDialogOpen.value ||
-  isExportDialogOpen.value ||
-  isProjectPresetDialogOpen.value ||
-  !!entityCreateDialog.value ||
-  !!renameNameIconDialog.value ||
-  !!pendingDialogQuickCloseAction.value,
-);
 
 function batchSelectionKey(target: ContextEntityTarget) {
   return `${target.kind}:${target.id}`;
@@ -9995,11 +9918,6 @@ async function openSettingsDialog(section: SettingsSection = "general") {
   isSettingsDialogOpen.value = true;
 }
 
-function openAssistantManual(sectionId?: string) {
-  settingsInitialManualSectionId.value = sectionId ?? "";
-  void openSettingsDialog("manual");
-}
-
 function openCreatePresetFromMenu() {
   openCreateProjectPresetDialog();
 }
@@ -12419,12 +12337,8 @@ onBeforeUnmount(() => {
 
 <template>
   <main class="flex h-screen flex-col overflow-hidden bg-[var(--app-bg)] text-[var(--ink)]">
-    <div v-if="isWorkspaceHydrating" class="startup-mascot-screen" aria-hidden="true">
-      <div class="startup-mascot-content">
-        <div class="startup-mascot">
-          <img class="startup-mascot-frame startup-mascot-frame-one" src="/startup-mascot-wave-1.png" alt="" />
-          <img class="startup-mascot-frame startup-mascot-frame-two" src="/startup-mascot-wave-2.png" alt="" />
-        </div>
+    <div v-if="isWorkspaceHydrating" class="startup-screen" aria-hidden="true">
+      <div class="startup-content">
         <div class="startup-tip">{{ startupTip }}</div>
       </div>
     </div>
@@ -12931,7 +12845,6 @@ onBeforeUnmount(() => {
         :has-trash-items="hasTrashItems"
         :presets="projectPresets"
         :initial-section="settingsInitialSection"
-        :initial-manual-section-id="settingsInitialManualSectionId"
         :dialog-quick-close-enabled="dialogQuickCloseEnabled"
         :detail-outline-default-open="detailOutlineDefaultOpen"
         :delete-confirm-enabled="deleteConfirmEnabled"
@@ -13042,17 +12955,6 @@ onBeforeUnmount(() => {
         </section>
       </div>
     </div>
-
-    <AssistantPet
-      v-if="!isWorkspaceHydrating"
-      :context-kind="assistantContextKind"
-      :context-label="assistantContextLabel"
-      :selected-record-title="assistantSelectedRecordTitle"
-      :quiet="isAssistantQuiet"
-      @open-manual="openAssistantManual"
-      @open-import="openImportCodeDialog"
-      @open-create="openAddProjectDialog"
-    />
 
     <div
       v-if="contextMenu"
